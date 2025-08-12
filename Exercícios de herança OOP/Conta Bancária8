@@ -1,0 +1,31 @@
+class Conta:
+    def __init__(self, holder, balance=0):
+        self.__balance = balance
+        self.holder = holder
+    
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            return True
+        return False
+    
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            return True
+        return False
+    
+    def ver_saldo(self):
+        return self.__balance
+
+# Teste
+conta = Conta("João Silva", 1000)
+
+conta.deposit(500)
+print(f"Saldo após depósito: R${conta.ver_saldo():.2f}")  # R$1500.00
+
+conta.withdraw(200)
+print(f"Saldo após saque: R${conta.ver_saldo():.2f}")     # R$1300.00
+
+if not conta.withdraw(2000):
+    print("Saque não autorizado - saldo insuficiente")

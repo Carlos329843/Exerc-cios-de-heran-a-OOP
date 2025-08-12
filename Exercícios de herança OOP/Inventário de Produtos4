@@ -1,0 +1,38 @@
+class Produto:
+    def __init__(self, name, price, em_estoque):
+        self.name = name
+        self.price = price
+        self.__em_estoque = em_estoque
+    
+    def verificar_estoque(self):
+        return self.__em_estoque
+    
+    def vender(self):
+        if self.__em_estoque > 0:
+            self.__em_estoque -= 1
+            return True
+        return False
+    
+    def aplicar_desconto(self, percentual):
+        self.price *= (1 - percentual/100)
+
+class Eletronico(Produto):
+    def __init__(self, name, price, em_estoque, garantia):
+        super().__init__(name, price, em_estoque)
+        self.garantia = garantia  # em meses
+
+class Comida(Produto):
+    def __init__(self, name, price, em_estoque, validade):
+        super().__init__(name, price, em_estoque)
+        self.validade = validade  # data de validade
+
+# Teste
+celular = Eletronico("Smartphone", 2000, 10, 12)
+maca = Comida("Maçã", 5, 100, "2023-12-31")
+
+print(f"Estoque do celular: {celular.verificar_estoque()}")  # 10
+celular.vender()
+print(f"Estoque após venda: {celular.verificar_estoque()}")  # 9
+
+celular.aplicar_desconto(10)
+print(f"Preço com desconto: R${celular.price:.2f}")  # R$1800.00

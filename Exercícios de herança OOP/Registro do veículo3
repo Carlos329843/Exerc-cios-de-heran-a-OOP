@@ -1,0 +1,30 @@
+class Veiculo:
+    def __init__(self, make, model):
+        self.make = make
+        self.model = model
+    
+    def exibir_detalhes(self):
+        return f"Marca: {self.make}, Modelo: {self.model}"
+
+class Carro(Veiculo):
+    def __init__(self, make, model, portas):
+        super().__init__(make, model)
+        self.portas = portas
+    
+    def exibir_detalhes(self):
+        return f"{super().exibir_detalhes()}, Portas: {self.portas}"
+
+class Motocicleta(Veiculo):
+    def __init__(self, make, model, deslocamento):
+        super().__init__(make, model)
+        self.deslocamento = deslocamento
+    
+    def exibir_detalhes(self):
+        return f"{super().exibir_detalhes()}, Deslocamento: {self.deslocamento}cc"
+
+# Teste
+carro = Carro("Ford", "Fiesta", 4)
+moto = Motocicleta("Honda", "CB500", 500)
+
+print(carro.exibir_detalhes())  # Marca: Ford, Modelo: Fiesta, Portas: 4
+print(moto.exibir_detalhes())   # Marca: Honda, Modelo: CB500, Deslocamento: 500cc

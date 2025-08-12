@@ -1,0 +1,30 @@
+class Roupas:
+    def __init__(self, size, color):
+        self.size = size
+        self.color = color
+    
+    def display_details(self):
+        return f"Tamanho: {self.size}, Cor: {self.color}"
+
+class Camisa(Roupas):
+    def __init__(self, size, color, sleeve_length):
+        super().__init__(size, color)
+        self.sleeve_length = sleeve_length
+    
+    def display_details(self):
+        return f"{super().display_details()}, Comprimento da manga: {self.sleeve_length}"
+
+class Calca(Roupas):
+    def __init__(self, size, color, waist_size):
+        super().__init__(size, color)
+        self.waist_size = waist_size
+    
+    def display_details(self):
+        return f"{super().display_details()}, Tamanho da cintura: {self.waist_size}"
+
+# Teste
+camisa = Camisa("M", "Azul", "Curta")
+calca = Calca("42", "Preta", 90)
+
+print(camisa.display_details()) # Tamanho: M, Cor: Azul, Comprimento da manga: Curta
+print(calca.display_details()) # Tamanho: 42, Cor: Preta, Tamanho da cintura: 90

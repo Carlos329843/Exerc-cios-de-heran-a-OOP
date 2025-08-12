@@ -1,0 +1,27 @@
+class Pessoa:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+class Professor(Pessoa):
+    def __init__(self, name, age, assunto):
+        super().__init__(name, age)
+        self.assunto = assunto
+    
+    def teach(self):
+        print(f"Professor {self.name} está ensinando {self.assunto}")
+
+class Aluno(Pessoa):
+    def __init__(self, name, age, nota):
+        super().__init__(name, age)
+        self.nota = nota
+    
+    def study(self):
+        print(f"Aluno {self.name} está estudando e tem nota {self.nota}")
+
+# Teste
+prof = Professor("Carlos", 45, "Matemática")
+aluno = Aluno("Ana", 16, 9.5)
+
+prof.teach()   # Professor Carlos está ensinando Matemática
+aluno.study()  # Aluno Ana está estudando e tem nota 9.5

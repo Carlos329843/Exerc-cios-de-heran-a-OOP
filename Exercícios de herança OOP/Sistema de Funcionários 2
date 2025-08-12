@@ -1,0 +1,22 @@
+class Funcionario:
+    def __init__(self, nome, salario):
+        self.nome = nome
+        self.salario = salario
+    
+    def calcular_bonus(self):
+        return 0
+
+class Gerente(Funcionario):
+    def calcular_bonus(self):
+        return self.salario * 0.20
+
+class Desenvolvedor(Funcionario):
+    def calcular_bonus(self):
+        return self.salario * 0.10
+
+# Teste
+gerente = Gerente("João", 10000)
+dev = Desenvolvedor("Maria", 5000)
+
+print(f"Bônus do gerente: R${gerente.calcular_bonus():.2f}")  # R$2000.00
+print(f"Bônus do desenvolvedor: R${dev.calcular_bonus():.2f}") # R$500.00

@@ -1,0 +1,30 @@
+class Transporte:
+    def __init__(self, type, velocity):
+        self.type = type
+        self.velocity = velocity
+    
+    def display_info(self):
+        return f"Tipo: {self.type}, Velocidade: {self.velocity} km/h"
+
+class Bicicleta(Transporte):
+    def __init__(self, velocity, gear_count):
+        super().__init__("Bicicleta", velocity)
+        self.gear_count = gear_count
+    
+    def display_info(self):
+        return f"{super().display_info()}, Marchas: {self.gear_count}"
+
+class Carro(Transporte):
+    def __init__(self, velocity, fuel_type):
+        super().__init__("Carro", velocity)
+        self.fuel_type = fuel_type
+    
+    def display_info(self):
+        return f"{super().display_info()}, Combustível: {self.fuel_type}"
+
+# Teste
+bike = Bicicleta(25, 18)
+carro = Carro(120, "Gasolina")
+
+print(bike.display_info())   # Tipo: Bicicleta, Velocidade: 25 km/h, Marchas: 18
+print(carro.display_info()) # Tipo: Carro, Velocidade: 120 km/h, Combustível: Gasolina

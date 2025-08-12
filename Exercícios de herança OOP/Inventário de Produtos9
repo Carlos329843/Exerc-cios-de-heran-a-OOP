@@ -1,0 +1,38 @@
+class Produto:
+    def __init__(self, quantidade, preco):
+        self.__quantidade = quantidade
+        self.__preco = preco
+    
+    def get_quantidade(self):
+        return self.__quantidade
+    
+    def get_preco(self):
+        return self.__preco
+    
+    def set_quantidade(self, nova_quantidade):
+        if nova_quantidade >= 0:
+            self.__quantidade = nova_quantidade
+            return True
+        return False
+    
+    def set_preco(self, novo_preco):
+        if novo_preco >= 0:
+            self.__preco = novo_preco
+            return True
+        return False
+    
+    def consultar(self):
+        return f"Quantidade: {self.__quantidade}, Preço: R${self.__preco:.2f}"
+
+# Teste
+produto = Produto(100, 50.0)
+
+print(produto.consultar())  # Quantidade: 100, Preço: R$50.00
+
+produto.set_quantidade(80)
+produto.set_preco(55.5)
+
+print(produto.consultar())  # Quantidade: 80, Preço: R$55.50
+
+if not produto.set_quantidade(-10):
+    print("Quantidade inválida!")

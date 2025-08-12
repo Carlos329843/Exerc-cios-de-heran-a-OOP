@@ -1,0 +1,28 @@
+class Animal:
+    def __init__(self, name, sound):
+        self.name = name
+        self.sound = sound
+    
+    def fazer_som(self):
+        print(f"{self.name} faz: {self.sound}")
+
+class Cachorro(Animal):
+    def __init__(self, name):
+        super().__init__(name, "Bark")
+    
+    def fazer_som(self):
+        print(f"{self.name} late: {self.sound}")
+
+class Gato(Animal):
+    def __init__(self, name):
+        super().__init__(name, "meow")
+    
+    def fazer_som(self):
+        print(f"{self.name} mia: {self.sound}")
+
+# Teste
+rex = Cachorro("Rex")
+whiskers = Gato("Whiskers")
+
+rex.fazer_som()      # Saída: Rex late: Bark
+whiskers.fazer_som() # Saída: Whiskers mia: Meow
